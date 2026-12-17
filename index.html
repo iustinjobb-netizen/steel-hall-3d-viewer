@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D-visning av stålhall</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#eef1f4}
+#view{width:100%;height:100%}#panel{position:absolute;top:12px;left:12px;background:#fffE;padding:12px 15px;border-radius:10px;box-shadow:0 2px 12px #0002;font-size:14px;line-height:1.5}
+#hint{position:absolute;bottom:12px;left:12px;background:#fffE;padding:8px 12px;border-radius:8px;font-size:12px;color:#333}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="panel"><b>3D-visning – stålhall</b><div id="dims"></div></div>
+<div id="hint">Dra för att rotera · Nyp/scrolla för att zooma · Två fingrar för att panorera</div>
+<script id="hall-data" type="application/json">{"w": 18, "l": 36, "h": 5, "t": 15, "soc": 0.2, "over": 0.5, "overGable": 0.4, "canopies": [{"depth": 0, "start": 0, "length": null}, {"depth": 0, "start": 0, "length": null}], "postWidth": 0.27, "iso": 0, "use": 0, "foundation": 0, "assembly": 0, "grain": 0, "fillHeight": null, "grainSurface": 0, "grainAngle": null, "grainWalls": [], "roof": 0, "ridge": 0, "frame": 1, "mat": 0, "light": 0, "lightBand": {"z": null, "h": 1, "inL": 1, "inR": 1}, "cover": 0, "color": 0, "top": 5, "trim": 4, "items": [{"id": "P1", "t": 0, "s": 0, "x": 1, "w": 4, "h": 4, "z": 0, "kind": 0, "glass": true, "color": 4, "swing": 0, "steelFrame": true, "walk": false, "motor": false}, {"id": "P2", "t": 0, "s": 0, "x": 13, "w": 4, "h": 4, "z": 0, "kind": 0, "glass": true, "color": 4, "swing": 0, "steelFrame": true, "walk": false, "motor": false}, {"id": "F1", "t": 1, "s": 0, "x": 25, "w": 1.5, "h": 1.2, "z": 1.2, "kind": 0, "glass": true, "color": 4, "walk": false, "motor": false}, {"id": "F2", "t": 1, "s": 0, "x": 28, "w": 1.5, "h": 1.2, "z": 1.2, "kind": 0, "glass": true, "color": 4, "walk": false, "motor": false}, {"id": "F3", "t": 1, "s": 0, "x": 31, "w": 1.5, "h": 1.2, "z": 1.2, "kind": 0, "glass": true, "color": 4, "walk": false, "motor": false}, {"id": "D1", "t": 2, "s": 0, "x": 21, "w": 1.1, "h": 2.2, "z": 0, "kind": 0, "glass": true, "color": 4, "walk": false, "motor": false}, {"id": "F4", "t": 1, "s": 1, "x": 7, "w": 1.5, "h": 1.2, "z": 1.2, "kind": 0, "glass": true, "color": 4, "walk": false, "motor": false}, {"id": "F5", "t": 1, "s": 1, "x": 10, "w": 1.5, "h": 1.2, "z": 1.2, "kind": 0, "glass": true, "color": 4, "walk": false, "motor": false}], "columnRows": [], "mezz": [], "bays": "", "ridgeIn": [6, 6], "schema": 3, "ridgeSteel": false, "gableFree": [false, false], "job": {"project": "", "number": "", "revision": "", "customer": "", "contact": "", "mail": "", "phone": "", "seller": "", "date": "2026-12-17", "deadline": "", "address": "", "property": "", "braces": "", "windframes": "", "endA": "", "endB": "", "endAAxes": "", "endBAxes": "", "posts": "", "beamCount": "", "beams": "", "steelFrames": "", "roofload": "", "solar": "", "roofsupport": "", "roofskin": "", "wallsupport": "", "baseDetail": "", "enclosure": "", "openDetail": "", "coat": "", "cc": "", "sc": "", "terrain": "", "notes": "", "openDeadline": "", "openDelivery": "", "openScope": "", "portU": "", "windowU": "", "doorU": "", "windowColor": "", "lockNotes": "", "openNotes": "", "place": "", "point": null, "loads": null}, "facades": [{"base": 0, "z": 0.2, "rows": [{"mat": 0, "h": null}], "tip": -1}, {"base": 0, "z": 0.2, "rows": [{"mat": 0, "h": null}], "tip": -1}, {"base": 0, "z": 0.2, "rows": [{"mat": 0, "h": null}], "tip": -1}, {"base": 0, "z": 0.2, "rows": [{"mat": 0, "h": null}], "tip": -1}], "partitions": [[], []]}</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+const p=JSON.parse(document.querySelector('#hall-data').textContent);
+const W=p.w||18,L=p.l||36,H=p.h||5, rise=p.t||15;
+document.querySelector('#dims').textContent=`${W} × ${L} m · takfot ${H} m · nock ${rise} m`;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xeef1f4);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,1000);
+camera.position.set(W*1.35,Math.max(rise*1.25,W),L*1.35);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;document.querySelector('#view').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8995a3,2));
+const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(-20,35,25);scene.add(light);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,rise/2,0);controls.enableDamping=true;
+const steel=new THREE.MeshStandardMaterial({color:0x647b91,metalness:.65,roughness:.35});
+const roofMat=new THREE.MeshStandardMaterial({color:0xb8c3cc,metalness:.25,roughness:.7,side:THREE.DoubleSide});
+const floorMat=new THREE.MeshStandardMaterial({color:0xd9dddf,roughness:.9});
+function beam(a,b,r=.12,mat=steel){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),mat);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());scene.add(m);return m}
+function box(x,y,z,sx,sy,sz,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat);m.position.set(x,y,z);scene.add(m);return m}
+box(0,-.12,0,W,.2,L,floorMat);
+const half=W/2, eave=H, ridge=Math.max(H+1,rise);
+const roofY=(x)=>eave+(ridge-eave)*(1-Math.abs(x)/half);
+const bay=6;
+for(let z=-L/2;z<=L/2+.01;z+=bay){
+ beam([-half,0,z],[-half,eave,z],.14);beam([half,0,z],[half,eave,z],.14);
+ beam([-half,eave,z],[0,ridge,z],.14);beam([0,ridge,z],[half,eave,z],.14);
+}
+for(const x of [-half,half]) beam([x,eave,-L/2],[x,eave,L/2],.1);
+beam([0,ridge,-L/2],[0,ridge,L/2],.1);
+for(const z of [-L/2,L/2]){beam([-half,0,z],[half,0,z],.1)}
+// Roof and side cladding shown transparently so the steel frame remains visible.
+for(let z=-L/2;z<L/2-.01;z+=bay){
+ const len=Math.min(bay,L/2-z);
+ const g1=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-half,eave,z),new THREE.Vector3(0,ridge,z),new THREE.Vector3(0,ridge,z+len),new THREE.Vector3(-half,eave,z+len)]);
+ const m1=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-half,eave),new THREE.Vector2(0,ridge),new THREE.Vector2(0,ridge),new THREE.Vector2(-half,eave)])),roofMat); // roof surfaces below are simple panels
+ box(-half/2,(eave+ridge)/2,z+len/2,W/2,0.035,len,roofMat).rotation.z=Math.atan2(ridge-eave,half);
+ box(half/2,(eave+ridge)/2,z+len/2,W/2,0.035,len,roofMat).rotation.z=-Math.atan2(ridge-eave,half);
+}
+for(const x of [-half,half]) box(x,eave/2,0,.08,eave,L,roofMat);
+// End walls
+for(const z of [-L/2,L/2]){box(0,eave/2,z,W,.08,eave,roofMat);}
+// openings from JSON (visual placeholders based on item positions)
+for(const it of (p.items||[])){
+ const x=(it.x||0)-L/2, w=it.w||1.2,h=it.h||2.1,z=(it.z||0)+h/2;
+ const isEnd=it.t===0;
+ if(isEnd){box(0,0,0,0.01,0.01,0.01,new THREE.MeshStandardMaterial());}
+}
+const grid=new THREE.GridHelper(Math.max(W,L)*1.5,30,0x9aa5ae,0xcbd1d6);grid.position.y=-.015;scene.add(grid);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body></html>

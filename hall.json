@@ -1,0 +1,276 @@
+{
+  "w": 18,
+  "l": 36,
+  "h": 5,
+  "t": 15,
+  "soc": 0.2,
+  "over": 0.5,
+  "overGable": 0.4,
+  "canopies": [
+    {
+      "depth": 0,
+      "start": 0,
+      "length": null
+    },
+    {
+      "depth": 0,
+      "start": 0,
+      "length": null
+    }
+  ],
+  "postWidth": 0.27,
+  "iso": 0,
+  "use": 0,
+  "foundation": 0,
+  "assembly": 0,
+  "grain": 0,
+  "fillHeight": null,
+  "grainSurface": 0,
+  "grainAngle": null,
+  "grainWalls": [],
+  "roof": 0,
+  "ridge": 0,
+  "frame": 1,
+  "mat": 0,
+  "light": 0,
+  "lightBand": {
+    "z": null,
+    "h": 1,
+    "inL": 1,
+    "inR": 1
+  },
+  "cover": 0,
+  "color": 0,
+  "top": 5,
+  "trim": 4,
+  "items": [
+    {
+      "id": "P1",
+      "t": 0,
+      "s": 0,
+      "x": 1,
+      "w": 4,
+      "h": 4,
+      "z": 0,
+      "kind": 0,
+      "glass": true,
+      "color": 4,
+      "swing": 0,
+      "steelFrame": true,
+      "walk": false,
+      "motor": false
+    },
+    {
+      "id": "P2",
+      "t": 0,
+      "s": 0,
+      "x": 13,
+      "w": 4,
+      "h": 4,
+      "z": 0,
+      "kind": 0,
+      "glass": true,
+      "color": 4,
+      "swing": 0,
+      "steelFrame": true,
+      "walk": false,
+      "motor": false
+    },
+    {
+      "id": "F1",
+      "t": 1,
+      "s": 0,
+      "x": 25,
+      "w": 1.5,
+      "h": 1.2,
+      "z": 1.2,
+      "kind": 0,
+      "glass": true,
+      "color": 4,
+      "walk": false,
+      "motor": false
+    },
+    {
+      "id": "F2",
+      "t": 1,
+      "s": 0,
+      "x": 28,
+      "w": 1.5,
+      "h": 1.2,
+      "z": 1.2,
+      "kind": 0,
+      "glass": true,
+      "color": 4,
+      "walk": false,
+      "motor": false
+    },
+    {
+      "id": "F3",
+      "t": 1,
+      "s": 0,
+      "x": 31,
+      "w": 1.5,
+      "h": 1.2,
+      "z": 1.2,
+      "kind": 0,
+      "glass": true,
+      "color": 4,
+      "walk": false,
+      "motor": false
+    },
+    {
+      "id": "D1",
+      "t": 2,
+      "s": 0,
+      "x": 21,
+      "w": 1.1,
+      "h": 2.2,
+      "z": 0,
+      "kind": 0,
+      "glass": true,
+      "color": 4,
+      "walk": false,
+      "motor": false
+    },
+    {
+      "id": "F4",
+      "t": 1,
+      "s": 1,
+      "x": 7,
+      "w": 1.5,
+      "h": 1.2,
+      "z": 1.2,
+      "kind": 0,
+      "glass": true,
+      "color": 4,
+      "walk": false,
+      "motor": false
+    },
+    {
+      "id": "F5",
+      "t": 1,
+      "s": 1,
+      "x": 10,
+      "w": 1.5,
+      "h": 1.2,
+      "z": 1.2,
+      "kind": 0,
+      "glass": true,
+      "color": 4,
+      "walk": false,
+      "motor": false
+    }
+  ],
+  "columnRows": [],
+  "mezz": [],
+  "bays": "",
+  "ridgeIn": [
+    6,
+    6
+  ],
+  "schema": 3,
+  "ridgeSteel": false,
+  "gableFree": [
+    false,
+    false
+  ],
+  "job": {
+    "project": "",
+    "number": "",
+    "revision": "",
+    "customer": "",
+    "contact": "",
+    "mail": "",
+    "phone": "",
+    "seller": "",
+    "date": "2026-12-17",
+    "deadline": "",
+    "address": "",
+    "property": "",
+    "braces": "",
+    "windframes": "",
+    "endA": "",
+    "endB": "",
+    "endAAxes": "",
+    "endBAxes": "",
+    "posts": "",
+    "beamCount": "",
+    "beams": "",
+    "steelFrames": "",
+    "roofload": "",
+    "solar": "",
+    "roofsupport": "",
+    "roofskin": "",
+    "wallsupport": "",
+    "baseDetail": "",
+    "enclosure": "",
+    "openDetail": "",
+    "coat": "",
+    "cc": "",
+    "sc": "",
+    "terrain": "",
+    "notes": "",
+    "openDeadline": "",
+    "openDelivery": "",
+    "openScope": "",
+    "portU": "",
+    "windowU": "",
+    "doorU": "",
+    "windowColor": "",
+    "lockNotes": "",
+    "openNotes": "",
+    "place": "",
+    "point": null,
+    "loads": null
+  },
+  "facades": [
+    {
+      "base": 0,
+      "z": 0.2,
+      "rows": [
+        {
+          "mat": 0,
+          "h": null
+        }
+      ],
+      "tip": -1
+    },
+    {
+      "base": 0,
+      "z": 0.2,
+      "rows": [
+        {
+          "mat": 0,
+          "h": null
+        }
+      ],
+      "tip": -1
+    },
+    {
+      "base": 0,
+      "z": 0.2,
+      "rows": [
+        {
+          "mat": 0,
+          "h": null
+        }
+      ],
+      "tip": -1
+    },
+    {
+      "base": 0,
+      "z": 0.2,
+      "rows": [
+        {
+          "mat": 0,
+          "h": null
+        }
+      ],
+      "tip": -1
+    }
+  ],
+  "partitions": [
+    [],
+    []
+  ]
+}
